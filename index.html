@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Project Workflows</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Hide all tab panels by default */
+        .tab-panel { display: none; }
+        
+        /* Show active tab panels with a smooth fade-in */
+        .tab-panel.active { 
+            display: block; 
+            animation: fadeIn 0.3s ease-in-out; 
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Base styles for all tabs (Main and Nested) */
+        .custom-tab {
+            position: relative;
+            margin-bottom: -1px; /* Pull down to overlap border */
+            border: 1px solid transparent;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        /* Active Tab State - Connects visually to the content below */
+        .custom-tab.active {
+            background-color: white;
+            border-color: #e5e7eb;
+            border-bottom-color: white;
+            border-top: 3px solid #00bec7; /* Brand teal accent */
+            color: #1f2a52; /* Brand navy */
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        /* Inactive Tab State */
+        .custom-tab:not(.active) {
+            background-color: #f8fafc;
+            border-bottom-color: #e5e7eb;
+            color: #abb5bf; /* Brand grey */
+            font-weight: 600;
+        }
+
+        /* Hover effect for inactive tabs */
+        .custom-tab:not(.active):hover {
+            background-color: #f1f5f9;
+            color: #1f2a52;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased min-h-screen p-2 md:p-6">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-6">
+            <h1 class="text-2xl md:text-3xl font-extrabold text-[#1f2a52] mb-2 tracking-tight">
+                AI Project Workflows
+            </h1>
+            <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto px-4">
+                A strategic guide to organising, automating, and driving your workflows across enterprise LLM ecosystems.
+            </p>
+        </header>
+
+        <!-- Main Tab Navigation -->
+        <div class="flex flex-col sm:flex-row px-2 gap-1 md:gap-2 border-b border-gray-200">
+            <button onclick="switchMainTab('main-copilot')" id="btn-main-copilot" class="custom-tab active flex-1 py-2 md:py-3 px-4 text-center text-sm md:text-base">
+                Microsoft Copilot
+            </button>
+            <button onclick="switchMainTab('main-gemini')" id="btn-main-gemini" class="custom-tab flex-1 py-2 md:py-3 px-4 text-center text-sm md:text-base">
+                Google Gemini
+            </button>
+            <button onclick="switchMainTab('main-claude')" id="btn-main-claude" class="custom-tab flex-1 py-2 md:py-3 px-4 text-center text-sm md:text-base">
+                Anthropic Claude
+            </button>
+        </div>
+
+        <!-- Main Content Area Container -->
+        <div class="bg-white border border-gray-200 border-t-0 rounded-b-xl shadow-sm p-4 md:p-6 min-h-[380px]">
+
+            <!-- 1. COPILOT SECTION -->
+            <div id="main-copilot" class="tab-panel main-panel active">
+                <div class="mb-4 text-center max-w-2xl mx-auto">
+                    <h2 class="text-xl md:text-2xl font-extrabold text-[#1f2a52] mb-1">Microsoft 365 & Copilot</h2>
+                    <p class="text-xs md:text-sm text-gray-600">Leverage the Microsoft ecosystem to scope projects, organise documentation, and automate team reminders.</p>
+                </div>
+
+                <!-- Copilot Nested Tabs -->
+                <div class="max-w-3xl mx-auto mt-4 md:mt-5">
+                    <div class="flex flex-row flex-wrap sm:flex-nowrap px-2 gap-1 border-b border-gray-200 justify-center">
+                        <button onclick="switchCopilotTab('copilot-onenote')" id="btn-copilot-onenote" class="custom-tab active flex-1 min-w-[100px] py-2 px-2 text-center text-xs md:text-sm">
+                            OneNote
+                        </button>
+                        <button onclick="switchCopilotTab('copilot-notebooks')" id="btn-copilot-notebooks" class="custom-tab flex-1 min-w-[100px] py-2 px-2 text-center text-xs md:text-sm">
+                            Notebooks
+                        </button>
+                        <button onclick="switchCopilotTab('copilot-prompts')" id="btn-copilot-prompts" class="custom-tab flex-1 min-w-[110px] py-2 px-2 text-center text-xs md:text-sm">
+                            Scheduled Prompts
+                        </button>
+                    </div>
+
+                    <!-- Copilot Nested Content Container -->
+                    <div class="border border-gray-200 border-t-0 p-4 md:p-6 rounded-b-xl bg-white shadow-inner">
+                        
+                        <!-- OneNote -->
+                        <div id="copilot-onenote" class="tab-panel copilot-panel active">
+                            <div class="flex items-center mb-3 md:mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#d2f0f0] flex items-center justify-center mr-3 shadow-sm shrink-0">
+                                    <svg class="w-5 h-5 text-[#00bec7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-[#1f2a52]">OneNote for Brainstorming</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Begin your project lifecycle here. OneNote provides an unstructured, collaborative canvas ideal for initial brainstorming, capturing high-level ideas, and scoping out foundational elements before formal production.</p>
+                            
+                            <div class="bg-gray-50 border-l-4 border-[#00bec7] p-3 md:p-4 rounded-r-lg">
+                                <h4 class="text-[#1f2a52] font-bold text-xs uppercase tracking-wide mb-1">Process for Scoping</h4>
+                                <p class="text-sm text-gray-700">Use Copilot to analyse raw notes. Ask: <span class="italic font-semibold">"Summarise these scoping ideas into a list of core learning objectives."</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Notebooks -->
+                        <div id="copilot-notebooks" class="tab-panel copilot-panel">
+                            <div class="flex items-center mb-3 md:mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#d2f0f0] flex items-center justify-center mr-3 shadow-sm shrink-0">
+                                    <svg class="w-5 h-5 text-[#00bec7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-[#1f2a52]">Notebooks</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">The central engine for your project. Use this space to securely organise all essential documents, structure your deliverables, and act as the single source of truth for the L&D team.</p>
+                            
+                            <div class="bg-gray-50 border-l-4 border-[#1f2a52] p-3 md:p-4 rounded-r-lg">
+                                <h4 class="text-[#1f2a52] font-bold text-xs uppercase tracking-wide mb-1">Process for Organisation</h4>
+                                <p class="text-sm text-gray-700">Consolidate approved scope from OneNote into structured pages here. Ensure team access to collaboratively refine curriculum documentation.</p>
+                            </div>
+                        </div>
+
+                        <!-- Scheduled Prompts -->
+                        <div id="copilot-prompts" class="tab-panel copilot-panel">
+                            <div class="flex items-center mb-3 md:mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#d2f0f0] flex items-center justify-center mr-3 shadow-sm shrink-0">
+                                    <svg class="w-5 h-5 text-[#00bec7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-[#1f2a52]">Scheduled Prompts</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Automate project management overhead. Utilise Scheduled Prompts to routinely review tasks within Notebooks, ensuring action items from meetings are consistently followed up via weekly reminders.</p>
+                            
+                            <div class="bg-gray-50 border-l-4 border-[#abb5bf] p-3 md:p-4 rounded-r-lg">
+                                <h4 class="text-[#1f2a52] font-bold text-xs uppercase tracking-wide mb-1">Process for Automation</h4>
+                                <p class="text-sm text-gray-700">Set a Friday prompt: <span class="italic font-semibold">"Review recent Teams transcriptions and Notebook pages, and generate outstanding action items assigned to the team."</span></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. GEMINI SECTION -->
+            <div id="main-gemini" class="tab-panel main-panel">
+                <div class="mb-4 text-center max-w-2xl mx-auto">
+                    <h2 class="text-xl md:text-2xl font-extrabold text-[#1f2a52] mb-1">Google Workspace & Gemini</h2>
+                    <p class="text-xs md:text-sm text-gray-600">Utilise NotebookLM as your expert, seamlessly transitioning into Docs, Spaces, and scheduled Gmails for execution.</p>
+                </div>
+
+                <!-- Gemini Nested Tabs -->
+                <div class="max-w-3xl mx-auto mt-4 md:mt-5">
+                    <div class="flex flex-row flex-wrap sm:flex-nowrap px-2 gap-1 border-b border-gray-200 justify-center">
+                        <button onclick="switchGeminiTab('gemini-notebooklm')" id="btn-gemini-notebooklm" class="custom-tab active flex-1 min-w-[100px] py-2 px-2 text-center text-xs md:text-sm">
+                            NotebookLM
+                        </button>
+                        <button onclick="switchGeminiTab('gemini-docs')" id="btn-gemini-docs" class="custom-tab flex-1 min-w-[100px] py-2 px-2 text-center text-xs md:text-sm">
+                            Docs & Sheets
+                        </button>
+                        <button onclick="switchGeminiTab('gemini-spaces')" id="btn-gemini-spaces" class="custom-tab flex-1 min-w-[110px] py-2 px-2 text-center text-xs md:text-sm">
+                            Spaces & Gmail
+                        </button>
+                    </div>
+
+                    <!-- Gemini Nested Content Container -->
+                    <div class="border border-gray-200 border-t-0 p-4 md:p-6 rounded-b-xl bg-white shadow-inner">
+                        
+                        <!-- NotebookLM -->
+                        <div id="gemini-notebooklm" class="tab-panel gemini-panel active">
+                            <div class="flex items-center mb-3 md:mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#d2f0f0] flex items-center justify-center mr-3 shadow-sm shrink-0">
+                                    <svg class="w-5 h-5 text-[#00bec7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-[#1f2a52]">NotebookLM for Synthesis</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Act as the shared "brain" for your project. Upload brainstorming notes, source materials, and transcripts. Your team can query this knowledge base to build study guides and structure the project.</p>
+                            
+                            <div class="bg-gray-50 border-l-4 border-[#00bec7] p-3 md:p-4 rounded-r-lg">
+                                <h4 class="text-[#1f2a52] font-bold text-xs uppercase tracking-wide mb-1">Process for Synthesis</h4>
+                                <p class="text-sm text-gray-700">Share the Notebook. Prompt it: <span class="italic font-semibold">"Based on uploaded interviews and docs, generate a bulleted list of learning objectives."</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Docs & Sheets -->
+                        <div id="gemini-docs" class="tab-panel gemini-panel">
+                            <div class="flex items-center mb-3 md:mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#d2f0f0] flex items-center justify-center mr-3 shadow-sm shrink-0">
+                                    <svg class="w-5 h-5 text-[#00bec7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-[#1f2a52]">Docs & Sheets</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Transition ideas into structured outputs. Use Gemini in Docs to rapidly draft video scripts based on NotebookLM outputs. Utilise Sheets to track timelines and curriculum feedback.</p>
+                            
+                            <div class="bg-gray-50 border-l-4 border-[#1f2a52] p-3 md:p-4 rounded-r-lg">
+                                <h4 class="text-[#1f2a52] font-bold text-xs uppercase tracking-wide mb-1">Process for Creation</h4>
+                                <p class="text-sm text-gray-700">Paste your outline into Docs and ask Gemini: <span class="italic font-semibold">"Expand this into a formal trainer guide, matching corporate tone."</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Spaces & Gmail -->
+                        <div id="gemini-spaces" class="tab-panel gemini-panel">
+                            <div class="flex items-center mb-3 md:mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#d2f0f0] flex items-center justify-center mr-3 shadow-sm shrink-0">
+                                    <svg class="w-5 h-5 text-[#00bec7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-[#1f2a52]">Spaces & Scheduled Gmail</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Use Spaces in Gmail to set up the project and pin your NotebookLM link. Organise tasks in Spaces, and use Gmail's "Schedule Send" to automate drafted stakeholder updates and team nudges.</p>
+                            
+                            <div class="bg-gray-50 border-l-4 border-[#abb5bf] p-3 md:p-4 rounded-r-lg">
+                                <h4 class="text-[#1f2a52] font-bold text-xs uppercase tracking-wide mb-1">Process for Automation</h4>
+                                <p class="text-sm text-gray-700">Draft an email: <span class="italic font-semibold">"Summarise tasks from this Space."</span> Schedule it to send automatically every Friday afternoon as a reminder.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. CLAUDE SECTION -->
+            <div id="main-claude" class="tab-panel main-panel">
+                <div class="mb-4 text-center max-w-2xl mx-auto">
+                    <h2 class="text-xl md:text-2xl font-extrabold text-[#1f2a52] mb-1">Anthropic Claude Workflow</h2>
+                    <p class="text-xs md:text-sm text-gray-600">Leverage Claude's context window to collaboratively review and refine complex curriculum documents and interactive elements.</p>
+                </div>
+
+                <!-- Claude Nested Tabs -->
+                <div class="max-w-3xl mx-auto mt-4 md:mt-5">
+                    <div class="flex flex-row flex-wrap sm:flex-nowrap px-2 gap-1 border-b border-gray-200 justify-center">
+                        <button onclick="switchClaudeTab('claude-projects')" id="btn-claude-projects" class="custom-tab active flex-1 min-w-[120px] py-2 px-2 text-center text-xs md:text-sm">
+                            Projects
+                        </button>
+                        <button onclick="switchClaudeTab('claude-artefacts')" id="btn-claude-artefacts" class="custom-tab flex-1 min-w-[120px] py-2 px-2 text-center text-xs md:text-sm">
+                            Artefacts
+                        </button>
+                    </div>
+
+                    <!-- Claude Nested Content Container -->
+                    <div class="border border-gray-200 border-t-0 p-4 md:p-6 rounded-b-xl bg-white shadow-inner">
+                        
+                        <!-- Projects -->
+                        <div id="claude-projects" class="tab-panel claude-panel active">
+                            <div class="flex items-center mb-3 md:mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#d2f0f0] flex items-center justify-center mr-3 shadow-sm shrink-0">
+                                    <svg class="w-5 h-5 text-[#00bec7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-[#1f2a52]">Claude Projects</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Group relevant documents, chat history, and instructions into a dedicated Project space. This helps maintain consistency in tone and instructional design methodology across long-running developments.</p>
+                        </div>
+
+                        <!-- Artefacts -->
+                        <div id="claude-artefacts" class="tab-panel claude-panel">
+                            <div class="flex items-center mb-3 md:mb-4">
+                                <div class="w-10 h-10 rounded-full bg-[#d2f0f0] flex items-center justify-center mr-3 shadow-sm shrink-0">
+                                    <svg class="w-5 h-5 text-[#00bec7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                </div>
+                                <h3 class="text-lg md:text-xl font-bold text-[#1f2a52]">Artefacts</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">Generate standalone, editable documents, code snippets, or graphics alongside your chat window. Highly effective when developing interactive SCORM components or complex assessment rubrics.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // A generic function to handle tab switching cleanly
+        function activateTab(panelClass, btnPrefix, targetId) {
+            // 1. Hide all panels in this group
+            const panels = document.querySelectorAll('.' + panelClass);
+            panels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // 2. Deactivate all buttons in this group
+            const buttons = document.querySelectorAll('[id^="' + btnPrefix + '"]');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 3. Activate the target panel
+            const targetPanel = document.getElementById(targetId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            // 4. Activate the clicked button
+            const exactBtn = document.getElementById('btn-' + targetId);
+            if (exactBtn) {
+                exactBtn.classList.add('active');
+            }
+        }
+
+        // Specific functions for each tab group
+        function switchMainTab(targetId) {
+            activateTab('main-panel', 'btn-main-', targetId);
+        }
+
+        function switchCopilotTab(targetId) {
+            activateTab('copilot-panel', 'btn-copilot-', targetId);
+        }
+
+        function switchGeminiTab(targetId) {
+            activateTab('gemini-panel', 'btn-gemini-', targetId);
+        }
+
+        function switchClaudeTab(targetId) {
+            activateTab('claude-panel', 'btn-claude-', targetId);
+        }
+    </script>
+</body>
+</html>
